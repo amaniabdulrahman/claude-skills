@@ -28,13 +28,21 @@
 - **ما تخترع كلام:** اللي يطلع على الشاشة من نصك بس.
 - **معاينة حية قبل الرندر:** تشوف الفيديو وتعدل عليه، والرندر مرة وحدة بس لما تعتمده.
 
-## طريقة التركيب في Claude Code
+## طريقة التركيب
 
-1. حمّل مجلد `motion-styles` من هالصفحة.
-2. حطه داخل مجلد المهارات حقك:
-   - لكل مشاريعك: `~/.claude/skills/motion-styles/`
-   - لمشروع واحد بس: `.claude/skills/motion-styles/` داخل مجلد المشروع
-3. افتح Claude Code وقل له: «سوّ لي موشن جرافيك»، والمهارة تشتغل.
+**١. حمّل المهارة:**
+[اضغط هنا لتحميل motion-styles.zip](https://github.com/amaniabdulrahman/claude-skills/raw/main/downloads/motion-styles.zip)
+
+**٢. في تطبيق Claude:**
+افتح صفحة Customize، ثم تبويب Skills، واضغط Add، وارفع الملف المضغوط.
+
+**٣. في Claude Code:**
+فك الضغط وحط مجلد `motion-styles` داخل مجلد المهارات:
+- لكل مشاريعك: `~/.claude/skills/motion-styles/`
+- لمشروع واحد بس: `.claude/skills/motion-styles/` داخل مجلد المشروع
+
+**٤. جربها:**
+اكتب لـ Claude: «سوّ لي موشن جرافيك»
 
 ## شو تحتاج
 - Claude Code
