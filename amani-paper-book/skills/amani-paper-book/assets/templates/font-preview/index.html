@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>معاينة الخطوط - AMANI.AI</title>
+<link rel="icon" href="data:,">
+<style>
+  :root { --bg: #efe5d1; --card: #fdf8ee; --ink: #2f2014; --muted: #6d5a46; }
+  html, body { margin: 0; background: var(--bg); }
+  body { width: 1600px; padding: 40px 48px 48px; box-sizing: border-box; font-family: system-ui, sans-serif; }
+  .chip { display: inline-block; padding: 12px 30px; border-radius: 26px; color: #fff; font: 700 30px/1.2 "AB Cairo", sans-serif; margin-bottom: 26px; }
+  .row { display: flex; gap: 24px; }
+  .card { flex: 1; background: var(--card); border: 3px solid var(--ink); border-radius: 16px; box-shadow: 6px 7px 0 #cdbfa6;
+          padding: 30px 24px 22px; display: flex; flex-direction: column; align-items: center; justify-content: space-between; min-height: 230px; }
+  .sample { font-size: 50px; line-height: 1.45; text-align: center; letter-spacing: 0; word-spacing: normal; }
+  .num { font: 800 26px/1 "AB Cairo", sans-serif; color: #fff; background: var(--ink); border-radius: 50%; width: 44px; height: 44px; display: grid; place-items: center; margin-bottom: 10px; }
+  .meta { margin-top: 18px; text-align: center; color: var(--muted); font: 500 24px/1.35 "AB Cairo", sans-serif; }
+  .meta b { color: var(--ink); font-weight: 700; }
+  .note { margin-top: 22px; color: var(--muted); font: 500 20px/1.4 "AB Cairo", sans-serif; }
+</style>
+</head>
+<body>
+<div id="chip" class="chip"></div>
+<div id="row" class="row"></div>
+<div id="note" class="note"></div>
+<script type="module">
+// ?cat=kids|documentary|lessons|titles&text=<the user's own sentence>
+// Each sample is ONE text node (the whole sentence): the browser shapes and joins the letters. Never split it.
+import { FONTS, CATEGORIES, SHORT_MAX_WORDS, loadFonts, checkJoined, wordCount } from '../../lib/arabic-text.js';
+const q = new URLSearchParams(location.search);
+const cat = CATEGORIES[q.get('cat')] ? q.get('cat') : 'kids';
+const text = (q.get('text') || 'كان يا ما كان، أرنب صغير').trim();
+const C = CATEGORIES[cat];
+const COLORS = { kids: '#e7a92b', documentary: '#3d7a6c', lessons: '#2b3c7a', titles: '#d4483b', wedding: '#c9a04a' };
+await loadFonts([...C.fonts, 'cairo']);
+document.getElementById('chip').textContent = C.label;
+document.getElementById('chip').style.background = COLORS[cat];
+const checks = [];
+C.fonts.forEach((id, i) => {
+  const f = FONTS[id];
+  const card = document.createElement('div'); card.className = 'card';
+  const num = document.createElement('div'); num.className = 'num'; num.textContent = String(i + 1);
+  const s = document.createElement('div'); s.className = 'sample';
+  s.style.fontFamily = `"${f.family}"`; s.style.fontWeight = f.title; s.style.color = COLORS[cat];
+  s.textContent = text;                                  // the whole sentence, one node
+  const m = document.createElement('div'); m.className = 'meta';
+  m.innerHTML = `<b></b><br><span></span>`; m.querySelector('b').textContent = f.desc; m.querySelector('span').textContent = `(${f.name})`;
+  card.append(num, s, m); document.getElementById('row').append(card);
+  checks.push({ id, name: f.name, ...checkJoined(text, id, f.title) });
+});
+const long = C.fonts.some((id) => FONTS[id].short) && wordCount(text) > SHORT_MAX_WORDS;
+document.getElementById('note').textContent = long ? `تنبيه: هالخطوط للعناوين القصيرة (${SHORT_MAX_WORDS} كلمات أو أقل)، وجملتك أطول.` : '';
+window.__preview = { ready: true, cat, text, checks, long, fonts: C.fonts.map((id) => ({ id, name: FONTS[id].name, desc: FONTS[id].desc })) };
+</script>
+</body>
+</html>

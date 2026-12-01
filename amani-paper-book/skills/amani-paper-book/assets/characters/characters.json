@@ -1,0 +1,12 @@
+{
+  "about": "Ready paper characters (die-cut PNGs, transparent background) for the AMANI.AI pop-up book. Use them with ctx.figure(img, { height }). People and animals are NEVER drawn in code: use this library or the user's own drawing.",
+  "characters": [
+    { "id": "rabbit",  "label": "أرنب",  "file": "rabbit.png",  "height": 5.8, "note": "holds a carrot" },
+    { "id": "boy",     "label": "ولد",   "file": "boy.png",     "height": 5.2 },
+    { "id": "girl",    "label": "بنت",   "file": "girl.png",    "height": 5.2 },
+    { "id": "grandpa", "label": "جد",    "file": "grandpa.png", "height": 6.4 },
+    { "id": "grandma", "label": "جدة",   "file": "grandma.png", "height": 6.2 },
+    { "id": "couple",  "label": "عرسان", "file": "couple.png",  "height": 5.8 },
+    { "id": "family",  "label": "عائلة", "file": "family.png",  "height": 5.0 }
+  ]
+}

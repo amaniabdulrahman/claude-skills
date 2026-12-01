@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>مكتبة الشخصيات - AMANI.AI</title>
+<link rel="icon" href="data:,">
+<style>
+  html, body { margin: 0; background: #eef3f9; }
+  body { width: 1600px; padding: 28px 32px; box-sizing: border-box; }
+  .row { display: flex; gap: 18px; align-items: flex-end; }
+  .c { flex: 1; background: #fff; border-radius: 18px; box-shadow: 0 6px 18px rgba(60,80,120,.12); padding: 14px 10px 12px; text-align: center; }
+  .c img { height: 300px; max-width: 100%; object-fit: contain; display: block; margin: 0 auto 10px; }
+  .c b { font: 700 30px/1.2 "AB Cairo", sans-serif; color: #2f3a5a; }
+</style>
+</head>
+<body>
+<div class="row" id="row"></div>
+<script type="module">
+// the character library as one picture, for the user to choose from with buttons (SKILL.md section 6c)
+import { loadFonts } from '../../lib/arabic-text.js';
+await loadFonts(['cairo']);
+const lib = await (await fetch('../../characters/characters.json')).json();
+for (const ch of lib.characters) {
+  const d = document.createElement('div'); d.className = 'c';
+  const im = document.createElement('img'); im.src = '../../characters/' + ch.file;
+  const b = document.createElement('b'); b.textContent = ch.label;
+  d.append(im, b); document.getElementById('row').append(d);
+}
+await Promise.all([...document.images].map((i) => i.decode()));
+window.__ready = true;
+</script>
+</body>
+</html>

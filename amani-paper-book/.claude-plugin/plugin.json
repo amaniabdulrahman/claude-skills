@@ -1,0 +1,11 @@
+{
+  "name": "amani-paper-book",
+  "displayName": "الكتاب الورقي — AMANI.AI",
+  "version": "1.0.4",
+  "description": "Arabic pop-up paper book videos from any script (or a short script written together with the user), and pop-up wedding invitations: layered paper scenes, joined Arabic text, a ready paper character library, every choice by buttons. Silent videos; the user may add their own audio. Built on papercraft by xikhar (MIT).",
+  "author": {
+    "name": "AMANI.AI",
+    "url": "https://youtube.com/@amani_ai_ar"
+  },
+  "license": "MIT"
+}

@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الكتاب الورقي - AMANI.AI</title>
+<link rel="icon" href="data:,">
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #5c3b22; }
+  canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+</style>
+<!-- three.js is bundled in assets/vendor (no network). "papercraft/" points at assets/. -->
+<script type="importmap">{ "imports": { "three": "../../vendor/three.module.js", "papercraft/": "../../" } }</script>
+</head>
+<body>
+<!-- An Arabic pop-up book on a desk. book.js is the fixed book harness; scene.js is the book (pages, fonts, pieces).
+     Serve assets/ over http and open /templates/popup-book/?size=1080x1350 (4:5) or ?size=1080x1920 (9:16).
+     capture: python scripts/capture.py assets "book:timeline=SEC,30" --page templates/popup-book/index.html -->
+<script type="module" src="./scene.js"></script>
+</body>
+</html>
